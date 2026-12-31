@@ -13,24 +13,37 @@ h1{font-size:34px;color:#fff;margin-bottom:0}
 h2{font-size:25px;color:#fff}
 h3{font-size:19px;color:#93c5fd;margin-top:30px}
 small,footer{color:#94a3b8}
-button{background:#1e293b;color:white;border:1px solid #475569;border-radius:8px;padding:10px 20px;cursor:pointer}
-button[aria-pressed="true"]{background:#1d4ed8}
 a{color:#93c5fd;overflow-wrap:anywhere}
 footer{border-top:1px solid #334155;margin-top:40px;padding-top:20px;text-align:center}
-[hidden]{display:none!important}
+.language{position:absolute;opacity:0;width:1px;height:1px}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs label{background:#1e293b;color:white;border:1px solid #475569;border-radius:8px;padding:10px 20px;cursor:pointer}
+#turkish:checked ~ header label[for="turkish"],
+#english:checked ~ header label[for="english"]{background:#1d4ed8}
+#turkish:focus-visible ~ header label[for="turkish"],
+#english:focus-visible ~ header label[for="english"]{outline:2px solid white}
+#tr,#en{display:none}
+#turkish:checked ~ #tr{display:block}
+#english:checked ~ #en{display:block}
 </style>
 </head>
 <body>
 <main>
+
+<input class="language" type="radio" name="language" id="turkish" checked>
+<input class="language" type="radio" name="language" id="english">
+
 <header>
 <small>KAOS STUDIO</small>
 <h1>NEON RUSH</h1>
 <p>Privacy &amp; Data Protection</p>
-<button id="trBtn" onclick="lang('tr')" aria-pressed="true">Türkçe</button>
-<button id="enBtn" onclick="lang('en')" aria-pressed="false">English</button>
+<div class="tabs">
+<label for="turkish">Türkçe</label>
+<label for="english">English</label>
+</div>
 </header>
 
-<section id="tr">
+<section id="tr" lang="tr">
 <h2>Gizlilik Politikası</h2>
 <small>Son güncelleme: 31 Aralık 2026</small>
 
@@ -76,7 +89,7 @@ Uygulama: Neon Rush<br>
 E-posta: <a href="mailto:korkulutvoyuncu3@gmail.com">korkulutvoyuncu3@gmail.com</a></p>
 </section>
 
-<section id="en" hidden>
+<section id="en" lang="en">
 <h2>Privacy Policy</h2>
 <small>Last updated: December 31, 2026</small>
 
@@ -124,14 +137,5 @@ Email: <a href="mailto:korkulutvoyuncu3@gmail.com">korkulutvoyuncu3@gmail.com</a
 
 <footer>© 2026 Kaos Studio · Neon Rush</footer>
 </main>
-<script>
-function lang(l){
-document.documentElement.lang=l;
-document.getElementById('tr').hidden=l!=='tr';
-document.getElementById('en').hidden=l!=='en';
-document.getElementById('trBtn').setAttribute('aria-pressed',l==='tr');
-document.getElementById('enBtn').setAttribute('aria-pressed',l==='en');
-}
-</script>
 </body>
 </html>
